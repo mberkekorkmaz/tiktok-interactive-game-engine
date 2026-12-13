@@ -94,7 +94,9 @@
     c.font = '500 22px Poppins'; c.fillStyle = '#b8b5a9'; c.fillText('Yorum yaz, kuleye adınla blok koy!', 50, 110);
     c.textAlign = 'right'; c.font = '700 44px Poppins'; c.fillStyle = '#e8a37f'; c.fillText(kat() + ' kat', W - 50, 70);
     c.font = '500 20px Poppins'; c.fillStyle = '#b8b5a9'; c.fillText('rekor ' + U.rekor, W - 50, 112);
-    // beğeni çubuğu
+    // alt şerit: beğeni çubuğu (kule yükselince blokların üstünde kalır)
+    c.fillStyle = 'rgba(31,30,28,.92)'; c.fillRect(0, H - 104, W, 104);
+    c.fillStyle = '#b8b5a9'; c.font = '500 18px Poppins'; c.textAlign = 'left'; c.fillText('Beğeni: her 300 beğenide havai fişek', 24, H - 80);
     c.fillStyle = '#30302d'; c.fillRect(24, H - 60, W - 48, 18); c.fillStyle = '#d97757'; c.fillRect(24, H - 60, (W - 48) * U.begeni / 300, 18);
     // duyuru (Kabuk K.duyuru ile gelir)
     if (S.mesaj) {
@@ -104,7 +106,7 @@
       if (m.alt) { c.font = '700 28px Poppins'; c.fillText(m.alt, W / 2, m.buyuk ? 560 : 520); }
       c.globalAlpha = 1;
     }
-    if (K.DENEME) { c.textAlign = 'center'; c.font = '700 20px Poppins'; c.fillStyle = '#e8a37f'; c.fillText('DENEME', W / 2, H - 80); }
+    if (K.DENEME) { c.textAlign = 'center'; c.font = '700 20px Poppins'; c.fillStyle = '#e8a37f'; c.textAlign = 'right'; c.fillText('DENEME', W - 24, H - 80); }
   }
 
   // deneme kipinde uydurma kalabalık

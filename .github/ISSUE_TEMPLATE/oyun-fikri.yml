@@ -1,0 +1,26 @@
+name: 💡 Oyun fikri
+description: Motor için yeni bir oyun öner
+labels: [oyun-fikri]
+body:
+  - type: input
+    id: ad
+    attributes:
+      label: Oyunun adı
+  - type: textarea
+    id: yorum
+    attributes:
+      label: Yorum yazan ne olur?
+    validations:
+      required: true
+  - type: textarea
+    id: begeni
+    attributes:
+      label: Beğeni ne yapar?
+  - type: textarea
+    id: hediye
+    attributes:
+      label: Hediyeler ne yapar? (1, 10, 100, 500 jeton)
+  - type: textarea
+    id: son
+    attributes:
+      label: Oyun nasıl biter?

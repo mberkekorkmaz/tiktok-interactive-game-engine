@@ -1,0 +1,33 @@
+name: 🐞 Hata bildir
+description: Motorda ya da bir oyunda bir şey çalışmıyor
+labels: [hata]
+body:
+  - type: markdown
+    attributes:
+      value: "Euler anahtarını, TikTok çerezlerini ya da ayar.json dosyasını **paylaşma**."
+  - type: input
+    id: surum
+    attributes:
+      label: Motor sürümü
+      placeholder: "örn. 0.8.0"
+  - type: input
+    id: oyun
+    attributes:
+      label: Hangi oyun?
+  - type: textarea
+    id: ne
+    attributes:
+      label: Ne oldu?
+      description: Ne yaptın, ne bekliyordun, ne oldu?
+    validations:
+      required: true
+  - type: textarea
+    id: konsol
+    attributes:
+      label: Konsol hataları
+      description: Tarayıcıda F12 → Console'daki kırmızı yazılar
+      render: text
+  - type: textarea
+    id: gorsel
+    attributes:
+      label: Ekran görüntüsü

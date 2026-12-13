@@ -4,6 +4,10 @@
 
 **İzleyicilerin yorum, beğeni ve hediyeyle oynadığı yayın oyunları için ücretsiz, açık kaynak motor. Kendi oyununu Codex, Claude ya da ChatGPT'ye dakikalar içinde yazdırabilirsin.**
 
+### 👉 [Tarayıcıda hemen dene: canlı demo](https://mberkekorkmaz.github.io/tiktok-interactive-game-engine/)
+
+[![Canlı demo: Kule Kur örnek oyunu](docs/gorsel/demo.png)](https://mberkekorkmaz.github.io/tiktok-interactive-game-engine/)
+
 Motor, yayınındaki yorum, beğeni, hediye, takip ve paylaşımları anlık olarak okur ve tarayıcıdaki oyunlara gönderir. Başka bir uygulamaya (TikFinity, Streamer.bot vb.) ihtiyaç duymaz. Tek bir `.exe` dosyasıdır, kurulum istemez.
 
 ## Neler var
@@ -54,6 +58,14 @@ Aynı dosyada iyi bir oyun fikrinin nasıl yazılacağına dair tüyolar da var.
 
 **✍️ Elle:** `docs/OYUN-API.md` dosyası olayları ve ortak araçları (Kabuk) anlatır. `oyunlar/ornek-kule` dosyalarını kopyalayıp oradan başla.
 
+## 🕹️ Oyun vitrini
+
+| Oyun | Nasıl oynanır | Yapan |
+|---|---|---|
+| [Kule Kur](oyunlar/ornek-kule) | Yorum yazan kuleye adıyla blok koyar. Hediyeler altın blok ve roket getirir, beğeniler havai fişek patlatır. | [@berkekorkmazz](https://www.tiktok.com/@berkekorkmazz) |
+
+Senin oyunun da burada olabilir: [CONTRIBUTING.md](CONTRIBUTING.md)
+
 ## Depo yapısı
 
 ```
@@ -78,6 +90,10 @@ GOOS=windows GOARCH=amd64 go build -trimpath -ldflags "-s -w" -o "../TikTokOyunM
 ## Uyarı
 
 Bu proje TikTok'un resmî bir ürünü değildir ve TikTok ile bağlantısı yoktur. TikTok LIVE verisine resmî olmayan bir yolla bağlanır. TikTok bu yolu değiştirirse motorun güncellenmesi gerekebilir. Kullanımın TikTok kurallarına uygunluğundan yayıncı sorumludur.
+
+## Katkı
+
+Yeni oyun, hata bildirimi ya da öneri: [CONTRIBUTING.md](CONTRIBUTING.md). Yaptığın oyunu paylaşırsan README'deki oyun vitrinine ekleriz.
 
 ## Lisans
 
