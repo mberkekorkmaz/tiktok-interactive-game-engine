@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="tr"><head><meta charset="utf-8"><title>Sahne: Kule Kur</title><link rel="icon" href="data:,">
+<style>
+@font-face{font-family:Archivo;src:url(yazi/archivo.woff)}@font-face{font-family:Poppins;font-weight:700;src:url(yazi/poppins-Bold.woff)}@font-face{font-family:Poppins;font-weight:500;src:url(yazi/poppins-Medium.woff)}
+body.sahne{margin:0;height:100vh;background:#1b1a18;display:grid;place-items:center;overflow:hidden}body.sahne canvas{display:block}body.sahne #panel{display:none}
+#ac{position:fixed;left:50%;bottom:8%;transform:translateX(-50%);font:700 18px Poppins,sans-serif;padding:14px 26px;border:0;border-radius:12px;background:#d97757;color:#1f1e1c;cursor:pointer}[hidden]{display:none!important}
+/* Kumanda paneli: uygulamanın "Kumanda" sayfasında görünür, sahnede gizlidir */
+.dm{flex:1;min-width:0;overflow:auto;color:#faf9f5;font:500 14px/1.45 Poppins,"Segoe UI",sans-serif;display:grid;gap:14px;align-content:start}
+.dm-ozet{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px}.dm-ozet>div{background:#30302d;border-radius:12px;padding:10px 14px}.dm-ozet small{display:block;color:#b8b5a9;font-size:12.5px}.dm-ozet b{display:block;font-size:20px}
+.dm-iki{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;align-items:start}.dm section{background:#30302d;border-radius:14px;padding:14px 16px;min-width:0}
+.dm h3{margin:0 0 4px;font-size:15.5px}.dm h3:not(:first-child){margin-top:18px}.dm-not{color:#b8b5a9;font-size:12.5px;margin:0 0 8px}.dm ul{list-style:none;margin:0;padding:0}.dm li.bos{color:#b8b5a9;padding:8px 0;font-size:13px}
+.tab li{display:grid;grid-template-columns:minmax(0,1fr) auto auto;gap:8px;align-items:center;min-height:40px;border-bottom:1px solid #3d3c38}.tab .ad{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.tab .gz{text-decoration:line-through;color:#b8b5a9}.tab b{color:#e8a37f}.tab .is{display:flex;gap:4px}
+#gunluk li{display:grid;grid-template-columns:42px minmax(0,1fr);gap:8px;padding:6px 0;border-bottom:1px solid #3d3c38;font-size:13.5px}#gunluk small{color:#b8b5a9}
+#cikan-l li{display:flex;justify-content:space-between;align-items:center;min-height:38px;border-bottom:1px solid #3d3c38}
+.dm button{font:inherit;font-size:13px;color:#faf9f5;background:#3b3a36;border:1px solid #4a4943;border-radius:9px;min-height:32px;padding:3px 10px;cursor:pointer}.dm button:hover{background:#45443f}
+.dm-dg{display:flex;flex-wrap:wrap;gap:6px}.dm-dg [data-j] i{font-style:normal;color:#f2b632;margin-left:4px}
+.dm label{display:block;font-size:12.5px;color:#b8b5a9;margin:8px 0 3px}.dm label.on{display:flex;align-items:center;gap:8px;color:#faf9f5;font-size:13.5px}
+.dm textarea{width:100%;box-sizing:border-box;min-height:62px;border:1px solid #4a4943;border-radius:9px;background:#1f1e1c;color:#faf9f5;padding:6px 10px;font:inherit}.dm input[type=range]{width:100%;accent-color:#d97757}
+#sifirla{margin-top:16px;width:100%;border-color:#7a3a2a;color:#f5b8a6}
+@media(max-width:1000px){.dm-iki{grid-template-columns:1fr 1fr}.dm-ozet{grid-template-columns:1fr 1fr}}
+</style>
+<script>{const s=location.search;if(s!=='?vitrin')window.OYUN_KOPRU='beqo'}</script>
+</head><body class="sahne"><canvas id="sahne" aria-label="Kule Kur sahnesi"></canvas><button id="ac" hidden>Sesi aç</button>
+<div class="panel" id="panel" data-kip="canli"><div class="dm">
+ <div class="dm-ozet"><div><small>Kat</small><b id="o-kat">0</b></div><div><small>Rekor</small><b id="o-rekor">0</b></div><div><small>Kurucu</small><b id="o-kisi">0</b></div><div><small>Beğeni çubuğu</small><b id="o-begeni">0%</b></div></div>
+ <div class="dm-iki">
+  <section><h3>En çok blok koyanlar</h3><p class="dm-not">Gizle: adı ekranda "izleyici" yazar. Çıkar: o kişi bu oyunda sayılmaz.</p><ul class="tab" id="liste"></ul></section>
+  <section><h3>Son olanlar</h3><ul id="gunluk"></ul><h3>Çıkarılanlar</h3><ul id="cikan-l"></ul></section>
+  <section>
+   <h3>Yönet</h3><div class="dm-dg"><button type="button" id="yik">Kuleyi yık, yeniden başla</button></div>
+   <div id="deneme-kutu" hidden><h3>Deneme</h3><p class="dm-not">Uydurma izleyiciler. Yayına bağlanınca kendiliğinden kapanır.</p>
+    <div class="dm-dg"><button type="button" id="dn-yorum">Biri yorum yazsın</button><button type="button" id="dn-beg">100 beğeni</button><button type="button" data-j="1">Hediye<i>1</i></button><button type="button" data-j="10">Hediye<i>10</i></button><button type="button" data-j="100">Hediye<i>100</i></button></div>
+    <label class="on"><input type="checkbox" id="dn-oto" checked> Otomatik kalabalık</label></div>
+   <h3>Ses</h3><label for="a-muzik">Müzik düzeyi</label><input type="range" id="a-muzik" min="0" max="100"><label for="a-efekt">Efektler</label><input type="range" id="a-efekt" min="0" max="100">
+   <label class="on"><input type="checkbox" id="a-muzikac" checked> Müzik çalsın <small style="color:#b8b5a9">(efektler hep çalar)</small></label>
+   <h3>Süzgeç</h3><label for="a-yasak">Gizlenecek kelimeler</label><textarea id="a-yasak" placeholder="kelime, başka kelime"></textarea>
+   <button type="button" id="sifirla" data-yazi="Rekoru sıfırla">Rekoru sıfırla</button>
+  </section>
+ </div></div></div>
+<script src="beqo.js"></script><script src="sahne-masa.js"></script><script src="oyun-kabuk.js"></script><script src="ses.js"></script><script src="oyun.js"></script>
+</body></html>
