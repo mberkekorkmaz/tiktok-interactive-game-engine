@@ -2,7 +2,7 @@
 
 ### TikTok LIVE Interactive Game Engine · Yayınını oyuna çevir
 
-**İzleyicilerin yorum, beğeni ve hediyeyle oynadığı yayın oyunları için ücretsiz, açık kaynak motor. Kendi oyununu Claude'a dakikalar içinde yazdırabilirsin.**
+**İzleyicilerin yorum, beğeni ve hediyeyle oynadığı yayın oyunları için ücretsiz, açık kaynak motor. Kendi oyununu Codex, Claude ya da ChatGPT'ye dakikalar içinde yazdırabilirsin.**
 
 Motor, yayınındaki yorum, beğeni, hediye, takip ve paylaşımları anlık olarak okur ve tarayıcıdaki oyunlara gönderir. Başka bir uygulamaya (TikFinity, Streamer.bot vb.) ihtiyaç duymaz. Tek bir `.exe` dosyasıdır, kurulum istemez.
 
@@ -13,7 +13,7 @@ Motor, yayınındaki yorum, beğeni, hediye, takip ve paylaşımları anlık ola
 - 🎛️ **Kumanda paneli:** Oyuncuları gizle ya da çıkar, son olanları gör, oyunu yayın sırasında yönet.
 - 🎁 **Hediye panosu:** Hangi hediyenin ne yaptığını ekranda gösterir.
 - 📺 **9:16 sahne:** Sahne penceresini TikTok LIVE Studio'da yakalayıp doğrudan yayına koyarsın.
-- 🤖 **Claude ile oyun yap:** Hazır prompt ve kurallarla fikrini yaz, oyun motora uygun şekilde gelsin.
+- 🤖 **Yapay zekayla oyun yap:** Codex, Claude Code, Cursor ve Copilot kuralları `AGENTS.md`'den kendisi okur. ChatGPT, Claude ve Gemini sohbetleri için hazır prompt var. Fikrini yaz, oyun motora uygun şekilde gelsin.
 - 💾 **Kayıtlar güvende:** Rekorlar ve ayarlar AppData'da durur. Motoru güncellemek onları silmez.
 
 *English: Free, open-source engine for TikTok LIVE interactive games. It reads comments, likes, gifts and follows from your live stream and streams them to browser-based games on localhost. Single Windows executable, no third-party app needed.*
@@ -39,10 +39,20 @@ TikTok LIVE  ──►  TikTokOyunMotoru.exe  ──►  http://localhost:47820 
 
 ## Kendi oyununu yap
 
-Her oyun `oyunlar/<oyun-adı>/` içinde duran sıradan bir web sayfasıdır.
+Her oyun `oyunlar/<oyun-adı>/` içinde duran sıradan bir web sayfasıdır. Kod bilmen gerekmiyor.
 
-- **Claude ile:** `OYUN-YAP-PROMPT.md` dosyasındaki promptu kopyala, kendi fikrini yaz, Claude oyunu senin için yazsın. Claude Code kullanıyorsan depoda `claude` komutunu çalıştırman yeter, kuralları `CLAUDE.md`'den okur.
-- **Elle:** `docs/OYUN-API.md` dosyası olayları ve ortak araçları (Kabuk) anlatır. `oyunlar/ornek-kule` dosyalarını kopyalayıp oradan başla.
+**🤖 Yapay zekayla (önerilen yol):** [YAPAY-ZEKA-ILE-OYUN-YAP.md](YAPAY-ZEKA-ILE-OYUN-YAP.md) dosyasında hepsi adım adım anlatılıyor.
+
+| Araç | Ne yaparsın |
+|---|---|
+| **OpenAI Codex** | Depoyu fork'la, ChatGPT'de Codex'e bağla, oyun fikrini yaz. Codex `AGENTS.md`'yi okur ve oyunu Pull Request olarak getirir. |
+| **Claude Code** | Depoda `claude` komutunu çalıştır ve fikrini yaz. |
+| **Cursor / Copilot** | Depoyu aç ve ajan kipinde fikrini yaz. |
+| **ChatGPT / Claude / Gemini sohbeti** | Hazır promptu kopyala, fikrini ekle, gelen dosyaları klasöre koy. |
+
+Aynı dosyada iyi bir oyun fikrinin nasıl yazılacağına dair tüyolar da var.
+
+**✍️ Elle:** `docs/OYUN-API.md` dosyası olayları ve ortak araçları (Kabuk) anlatır. `oyunlar/ornek-kule` dosyalarını kopyalayıp oradan başla.
 
 ## Depo yapısı
 
@@ -50,8 +60,9 @@ Her oyun `oyunlar/<oyun-adı>/` içinde duran sıradan bir web sayfasıdır.
 motor/                     Go kaynak kodu (motor)
 oyunlar/ornek-kule/        örnek oyun: Kule Kur
 docs/OYUN-API.md           oyun arayüzü belgesi
-CLAUDE.md                  Claude Code için çalışma kuralları
-OYUN-YAP-PROMPT.md         claude.ai için hazır prompt
+AGENTS.md                  yapay zeka ajanları için kurallar (Codex, Cursor, Copilot...)
+CLAUDE.md                  Claude Code için (AGENTS.md'ye yönlendirir)
+YAPAY-ZEKA-ILE-OYUN-YAP.md adım adım rehber, hazır prompt ve tüyolar
 UCUNCU-TARAF-LISANSLARI.txt
 ```
 
@@ -72,4 +83,4 @@ Bu proje TikTok'un resmî bir ürünü değildir ve TikTok ile bağlantısı yok
 
 TikTok İnteraktif Oyun Motoru [MIT](LICENSE) lisanslıdır. İçindeki başkalarına ait parçalar (sahne çekirdeği, three.js, yazı tipleri, 3B modeller) kendi lisanslarıyla gelir: [UCUNCU-TARAF-LISANSLARI.txt](UCUNCU-TARAF-LISANSLARI.txt)
 
-Yapan: **Berke Korkmaz (MBK)** · TikTok [@berkekorkmazz](https://www.tiktok.com/@berkekorkmazz)
+Yapan: **Berke Korkmaz (MBK)** · [beqo.io](https://www.beqo.io) · TikTok [@berkekorkmazz](https://www.tiktok.com/@berkekorkmazz)
