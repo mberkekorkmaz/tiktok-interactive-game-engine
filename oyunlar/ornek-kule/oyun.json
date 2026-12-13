@@ -1,0 +1,12 @@
+{
+  "ad": "Kule Kur",
+  "yol": "ornek-kule",
+  "sira": 100,
+  "kisa": "Yorum yazan herkes kuleye adıyla bir blok koyar. Beğeniler havai fişek çubuğunu doldurur, hediyeler altın blok ve roket getirir. Rekor kule yayından yayına saklanır.",
+  "uc": false,
+  "kademe": [
+    { "min": 1, "ad": "Altın blok", "etki": "Gönderenin adıyla parlak bir altın blok konur" },
+    { "min": 10, "ad": "Üçlü blok", "etki": "Üç altın blok birden" },
+    { "min": 100, "ad": "Roket", "etki": "Kule 10 kat birden yükselir, gönderenin adı ekranda büyük yazılır" }
+  ]
+}

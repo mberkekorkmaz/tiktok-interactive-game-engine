@@ -1,0 +1,24 @@
+# Gizli bilgiler: asla depoya girmez
+euler-anahtari.txt
+ayar.json
+*.anahtar
+.env
+beqo-baglanti-kaydi.txt
+*-kaydi.txt
+*.log
+
+# Derlenmiş dosyalar: GitHub Releases'e konur
+*.exe
+*.syso
+*.res
+*.zip
+cikti/
+dist/
+
+# Araç ve sistem dosyaları
+node_modules/
+.claude/settings.local.json
+.vscode/
+.DS_Store
+Thumbs.db
+desktop.ini
