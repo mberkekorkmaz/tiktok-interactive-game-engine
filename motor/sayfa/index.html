@@ -1,0 +1,89 @@
+<!doctype html>
+<html lang="tr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Beqo Play</title><link rel="icon" href="/simge.png"><meta name="theme-color" content="#1f1e1c">
+<style>
+@font-face{font-family:Poppins;font-weight:700;src:url(/yazi/poppins-Bold.woff)}@font-face{font-family:Poppins;font-weight:500;src:url(/yazi/poppins-Medium.woff)}
+:root{color-scheme:dark;--z:#262624;--yan:#1f1e1c;--k:#30302d;--k2:#3b3a36;--c:#45443f;--y:#faf9f5;--s:#b8b5a9;--t:#d97757;--t2:#e8906f;--koyu:#1f1e1c;--ok:#8fb573;--uy:#e3b04b;--hata:#ee7b68}
+*{box-sizing:border-box;min-width:0}[hidden]{display:none!important}html,body{height:100%}
+body{margin:0;background:var(--z);color:var(--y);font:500 15px/1.5 Poppins,"Segoe UI",sans-serif;display:grid;grid-template-columns:218px minmax(0,1fr);overflow:hidden;user-select:none}
+h1,h2,h3,p,ul,ol,dl,dd{margin:0}ul,ol{padding:0;list-style:none}h1{font-size:34px;line-height:1.12;letter-spacing:-.02em}h2{font-size:18px;line-height:1.3}p,small{color:var(--s)}small{font-size:13px}
+button,input,textarea{font:inherit;color:inherit}
+.d{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:42px;padding:8px 16px;border:1px solid var(--c);border-radius:10px;background:var(--k);cursor:pointer;text-decoration:none;color:var(--y);white-space:nowrap}.d:hover{background:var(--k2)}.d:active{transform:translateY(1px)}
+.d.ana{background:var(--t);border-color:var(--t);color:var(--koyu);font-weight:700}.d.ana:hover{background:var(--t2)}.d.buyuk{min-height:54px;padding:10px 28px;font-size:18px;border-radius:13px}.d.acik{border-color:var(--t);color:var(--t2)}.d:disabled{opacity:.45;cursor:default}
+.k{min-height:32px;padding:3px 11px;font-size:13px;border-radius:8px}:focus-visible{outline:3px solid var(--t);outline-offset:2px}
+input[type=text],input[type=number],textarea{width:100%;min-height:44px;padding:9px 13px;border:1px solid var(--c);border-radius:10px;background:var(--yan);user-select:text}input:focus,textarea:focus{border-color:var(--t);outline:0}textarea{min-height:84px;resize:vertical}
+aside{background:var(--yan);display:flex;flex-direction:column;padding:18px 12px;gap:4px}
+.marka{display:flex;align-items:center;gap:11px;padding:2px 10px 20px;font-weight:700;font-size:19px;letter-spacing:-.01em}.marka img{width:34px;height:34px}
+aside button{display:flex;align-items:center;gap:11px;width:100%;min-height:44px;padding:8px 12px;border:0;border-radius:10px;background:none;color:var(--s);cursor:pointer;text-align:left}aside button:hover{color:var(--y);background:#2a2926}aside button.sec{background:var(--k);color:var(--y)}aside svg{width:20px;height:20px;flex:none;fill:none;stroke:currentColor;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}aside button.sec svg{color:var(--t)}
+#hat{margin-top:auto;border:1px solid var(--c);display:grid;grid-template-columns:12px 1fr;gap:10px;align-items:center;line-height:1.3}#hat i,.nk{width:11px;height:11px;border-radius:50%;background:#77746b}[data-k=ok] i,.nk[data-k=ok]{background:var(--ok)!important}[data-k=bekle] i,.nk[data-k=bekle]{background:var(--uy)!important}[data-k=hata] i,.nk[data-k=hata]{background:var(--hata)!important}#hat small{display:block;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+main{overflow:auto;padding:30px clamp(20px,3.2vw,46px) 34px;height:100vh}section{max-width:1180px;margin:auto}section>h1+p{margin-top:8px}
+/* oyunlar */
+.kit{display:grid;grid-template-columns:minmax(0,1fr) 300px;gap:34px;align-items:start}.kit>div>h1{margin-bottom:18px}
+#liste{display:grid;grid-template-columns:repeat(auto-fill,minmax(148px,1fr));gap:14px}
+#liste button{position:relative;display:block;padding:0;border:0;border-radius:16px;overflow:hidden;background:var(--k);cursor:pointer;text-align:left;aspect-ratio:3/4}#liste img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 46%;transition:transform .25s}#liste button:hover img{transform:scale(1.04)}#liste b{position:absolute;left:0;right:0;bottom:0;padding:34px 14px 12px;font-size:16px;line-height:1.2;background:linear-gradient(transparent,#1f1e1cf2 55%)}#liste button[aria-pressed=true]{outline:4px solid var(--t);outline-offset:-1px}#liste .acik::after{content:"Açık";position:absolute;top:10px;right:10px;padding:3px 10px;border-radius:8px;background:var(--t);color:var(--koyu);font-weight:700;font-size:13px}
+.det{position:sticky;top:0;display:flex;flex-direction:column;gap:12px}.det h2{font-size:25px}.tel{align-self:center;height:min(calc(100vh - 330px),533px);min-height:300px;aspect-ratio:9/16;border-radius:22px;overflow:hidden;border:6px solid #3b3a36;background:var(--yan) center/cover}.tel iframe{width:100%;height:100%;border:0;pointer-events:none;display:block}.det .d{width:100%}
+/* kumanda */
+#kumanda{max-width:none;height:calc(100vh - 42px);display:flex;flex-direction:column;gap:12px;margin-top:-10px}#kumanda[hidden]{display:none}#kumanda iframe{flex:1;min-height:0;width:100%;border:0}
+.ust{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:10px 24px}.ust h1{font-size:27px}.dg{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.kip{display:flex;padding:4px;border-radius:12px;background:var(--yan)}.kip button{min-height:36px;padding:4px 16px;border:0;border-radius:9px;background:none;color:var(--s);cursor:pointer}.kip [aria-pressed=true]{background:var(--t);color:var(--koyu);font-weight:700}
+.dn{color:var(--s)}.hediye small{color:var(--t2)}#akis2 li{display:grid;grid-template-columns:62px minmax(0,1fr);gap:10px;padding:5px 0;border-bottom:1px solid #383733;overflow-wrap:anywhere;font-size:14px}#akis2 small{line-height:21px}
+.uyar{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px 18px;border-radius:12px;background:#4a3227;padding:8px 14px}.uyar p{color:#f5d9cc}.k{min-height:32px;padding:3px 11px;font-size:13px;border-radius:8px}
+/* yayın */
+.yay{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:40px;margin-top:26px}.hal{display:grid;grid-template-columns:14px 1fr;gap:14px;background:var(--k);border-radius:16px;padding:18px 20px;margin-bottom:22px}.hal .nk{margin-top:8px}.hal b{font-size:19px;line-height:1.35;display:block}
+label.l{display:block;font-weight:700;margin-bottom:7px}.satir{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:8px}.adim{display:grid;gap:15px;margin-top:26px;counter-reset:a}.adim li{display:grid;grid-template-columns:30px 1fr;gap:13px;counter-increment:a}.adim li::before{content:counter(a);width:30px;height:30px;display:grid;place-items:center;border-radius:9px;background:var(--k2);color:var(--t2);font-weight:700}.adim b{display:block}
+.say{display:grid;grid-template-columns:repeat(4,1fr);margin-bottom:12px}.say dt{color:var(--s);font-size:13px}.say dd{font-size:27px;font-weight:700;line-height:1.2}#akis2{height:calc(100vh - 560px);min-height:150px;overflow:auto;user-select:text}.hatali{color:var(--hata)}
+#sina li{display:grid;grid-template-columns:22px 1fr;gap:10px;align-items:baseline;min-height:30px}#sina li::before{content:"";width:12px;height:12px;border-radius:4px;background:var(--ok)}#sina li.x::before{background:var(--hata)}#sina{margin-top:10px}.mot{margin-top:24px;border-top:1px solid var(--c);padding-top:18px}.mot p{margin:4px 0 12px}
+/* ayar */
+.ay{display:grid;gap:30px;max-width:760px;margin-top:26px}.uc{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px}.onay{display:flex;gap:12px;align-items:center;cursor:pointer;min-height:44px}.onay input{width:22px;height:22px;accent-color:var(--t)}.liste li{display:flex;justify-content:space-between;align-items:center;gap:12px;min-height:44px;border-bottom:1px solid #383733}
+dialog{border:1px solid var(--c);border-radius:16px;background:var(--k);color:var(--y);padding:24px;max-width:420px}dialog::backdrop{background:#000a}dialog .dg{margin-top:20px;justify-content:flex-end}dialog p{margin-top:8px}
+/* hediyeler */
+.hd-ust{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.4fr);gap:18px;margin-top:22px}.hd-kart{background:var(--k);border-radius:16px;padding:18px 20px;display:flex;flex-direction:column;gap:12px;align-items:flex-start}.hd-kart p{font-size:14px}
+select{font:inherit;color:inherit;width:100%;min-height:44px;padding:8px 12px;border:1px solid var(--c);border-radius:10px;background:var(--yan)}
+#hd-kademe{width:100%;display:grid;gap:8px}#hd-kademe li{display:grid;grid-template-columns:52px minmax(0,1fr) auto;gap:12px;align-items:center;background:var(--yan);border-radius:12px;padding:8px 10px}
+#hd-kademe b{display:block;line-height:1.25}#hd-kademe small{display:block;line-height:1.35}.jt{color:var(--uy);font-weight:700}
+.hr{width:48px;height:48px;object-fit:contain;border-radius:10px;background:#2b2a27}
+.hd-bas{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:12px;margin:30px 0 12px}.hd-bas input{max-width:320px}
+#hd-liste,#hd-sec-l{display:grid;grid-template-columns:repeat(auto-fill,minmax(112px,1fr));gap:10px}#hd-liste li,#hd-sec-l li{display:flex;flex-direction:column;align-items:center;gap:4px;background:var(--k);border-radius:12px;padding:10px 6px;text-align:center;font-size:13px;line-height:1.25}
+#hd-liste .hr,#hd-sec-l .hr{width:56px;height:56px;background:none}#hd-sec{max-width:640px;width:calc(100vw - 40px)}#hd-sec-l{max-height:52vh;overflow:auto;margin-top:14px}#hd-sec-l button{all:unset;cursor:pointer;display:contents}#hd-sec-l li{cursor:pointer;border:2px solid transparent}#hd-sec-l li:hover{border-color:var(--c)}#hd-sec-l li.sec{border-color:var(--t)}
+@media(max-width:980px){.hd-ust{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:980px){body{grid-template-columns:64px minmax(0,1fr)}aside{padding-inline:8px}aside span,.marka b{display:none}.marka{padding-inline:7px}#hat{grid-template-columns:1fr;justify-items:center}.yay{grid-template-columns:minmax(0,1fr)}#akis2{height:260px}}
+@media(max-width:760px){.kit{grid-template-columns:minmax(0,1fr)}.det{order:-1;position:static}.tel{height:420px}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+</style></head><body>
+<aside><div class="marka"><img src="/maskot.svg" alt=""><b>Beqo Play</b></div>
+ <button data-s="oyunlar"><svg viewBox="0 0 24 24"><rect x="3" y="7" width="18" height="11" rx="5"/><path d="M8 10.5v4M6 12.500h4M15.500 11.500v.1M17.500 13.500v.1"/></svg><span>Oyunlar</span></button>
+ <button data-s="kumanda" id="n-kum" hidden><svg viewBox="0 0 24 24"><path d="M5 4v7M5 15v5M12 4v3M12 11v9M19 4v10M19 18v2M3 13h4M10 9h4M17 16h4"/></svg><span>Kumanda</span></button>
+ <button data-s="hediyeler"><svg viewBox="0 0 24 24"><rect x="4" y="10" width="16" height="10" rx="2"/><path d="M3 7h18v3H3zM12 7v13M12 7c-1.5-3-5-3.5-5-1.5S10 7 12 7zM12 7c1.5-3 5-3.5 5-1.5S14 7 12 7z"/></svg><span>Hediyeler</span></button>
+ <button data-s="yayin"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="2.200"/><path d="M7.800 16.200a6 6 0 0 1 0-8.400M16.200 7.800a6 6 0 0 1 0 8.400M5 19a10 10 0 0 1 0-14M19 5a10 10 0 0 1 0 14"/></svg><span>Yayın bağlantısı</span></button>
+ <button data-s="ayarlar"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M12 3v3M12 18v3M3 12h3M18 12h3M5.600 5.600l2.100 2.100M16.300 16.300l2.100 2.100M18.400 5.600l-2.100 2.100M7.700 16.300l-2.100 2.100"/></svg><span>Ayarlar</span></button>
+ <button id="hat" data-s="yayin"><i></i><span><span id="hat-y"></span><small id="hat-a"></small></span></button>
+</aside>
+<main>
+<section id="oyunlar"><div class="kit"><div><h1>Oyunlar</h1><div id="liste"></div></div><div class="det"><div class="tel" id="tel"></div><h2 id="d-ad"></h2><p id="d-kisa"></p><button class="d ana buyuk" id="d-ac">Oyunu aç</button><button class="d" id="d-link" style="margin-top:8px">Sahne linkini kopyala</button><small id="d-not"></small></div></div></section>
+<section id="kumanda" hidden>
+ <div class="ust"><h1 id="k-ad"></h1><div class="dg"><div class="kip" role="group" aria-label="Oyunun kipi"><button id="kip-c" aria-pressed="true">Canlı</button><button id="kip-d" aria-pressed="false">Deneme</button></div><button class="d" id="k-muzik" aria-pressed="true" title="Efekt sesleri hep çalar">Müzik: açık</button><button class="d" id="k-kapat">Sahneyi kapat</button></div></div>
+ <div class="uyar" id="u-yayin"><p id="u-y"></p><button class="d k" id="u-d" data-git="yayin">Yayına bağlan</button></div>
+ <iframe id="masa" src="about:blank" title="Oyunun masası"></iframe>
+</section>
+<section id="hediyeler" hidden><h1>Hediyeler</h1><p id="hd-kay"></p>
+ <div class="hd-ust"><div class="hd-kart"><h2>Oyun ekranındaki hediye kartları</h2><p>Sahnede "hangi hediye ne yapar" kartları görünür: hediyenin resmi, jetonu ve oyundaki etkisi.</p>
+  <label class="onay"><input type="checkbox" id="hd-acik" checked>Oyun ekranında hediye kartlarını göster</label>
+  <div class="kip" role="group" aria-label="Kartların yeri"><button id="hd-sol" aria-pressed="false">Solda</button><button id="hd-sag" aria-pressed="true">Sağda</button></div></div>
+ <div class="hd-kart"><h2>Oyuna göre hediyeler</h2><p>Her etki için ekranda hangi hediyenin gösterileceğini seç. Seçmezsen o jeton aralığındaki en bilinen hediye gösterilir. Oyun yine jetona bakar: aynı değerdeki her hediye aynı etkiyi yapar.</p>
+  <label class="l" for="hd-oyun">Oyun</label><select id="hd-oyun"></select><ul id="hd-kademe"></ul></div></div>
+ <div class="hd-bas"><h2>Bütün TikTok hediyeleri <small id="hd-say"></small></h2><input type="text" id="hd-ara" placeholder="Hediye ara: ad ya da jeton" autocomplete="off" spellcheck="false"></div>
+ <ul id="hd-liste"></ul>
+</section>
+<dialog id="hd-sec"><h2 id="hd-sec-b"></h2><p id="hd-sec-p"></p><ul id="hd-sec-l"></ul><div class="dg"><button class="d" id="hd-oto">Otomatik seçsin</button><button class="d ana" id="hd-kapat">Kapat</button></div></dialog>
+<section id="yayin" hidden><h1>Yayın bağlantısı</h1><p>Yayınını aç, kullanıcı adını yaz, bağlan. Başka uygulama gerekmez.</p>
+ <div class="yay"><div><div class="hal" role="status"><i class="nk" id="h-n"></i><div><b id="h-b"></b><p id="h-p"></p></div></div>
+ <form id="bag"><label class="l" for="ad">TikTok kullanıcı adın</label><div class="satir"><input type="text" id="ad" autocomplete="off" spellcheck="false" maxlength="120" placeholder="@kullanici_adin"><button class="d ana">Bağlan</button></div><p class="hatali" id="bag-h" role="alert"></p></form><button class="d" id="kes" style="margin-top:10px" hidden>Bağlantıyı kes</button>
+ <ol class="adim"><li><div><b>Kullanıcı adını yaz, bağlan</b><p>Yayının henüz açık değilse bekler, açılınca kendiliğinden bağlanır.</p></div></li><li><div><b>Açılan TikTok penceresini kapatma</b><p>Yayınını sessizce okur, arkada durabilir. Doğrulama ya da giriş isterse bir kez sen geç.</p></div></li><li><div><b>TikTok LIVE Studio’da sahne penceresini seç</b><p>Kaynak ekle, pencere yakalama, adı “Sahne:” ile başlayan pencere. Küçültme, arkada durabilir.</p></div></li></ol></div>
+ <div><dl class="say"><div><dt>Yorum</dt><dd id="s-yorum">0</dd></div><div><dt>Beğeni</dt><dd id="s-begeni">0</dd></div><div><dt>Takip</dt><dd id="s-takip">0</dd></div><div><dt>Jeton</dt><dd id="s-jeton">0</dd></div></dl><ul id="akis2"><li class="bos"><small></small><span class="dn">Yayından gelenler burada görünür.</span></ul><div class="mot"><h2>Motoru sına</h2><p>TikTok’suz bir deneme yayını açar; yorum, beğeni, takip ve hediyenin bu bilgisayarda doğru okunduğunu gösterir. Birkaç saniye sürer.</p><div class="dg"><button class="d" id="sina-d">Sınamayı başlat</button><button class="d" id="tani-d">Tanı metnini kopyala</button></div><ul id="sina" role="status"></ul><small id="tani-n">Bağlantıda sorun olursa tanı metnini bana yapıştır. İçinde izleyici adı yok.</small></div></div></div>
+</section>
+<section id="ayarlar" hidden><h1>Ayarlar</h1><p>Değişiklikler hemen kaydedilir.</p><div class="ay">
+ <div><label class="onay"><input type="checkbox" id="a-muzik" checked>Oyun müziği çalsın</label><small>Kapatınca bütün oyunlarda müzik susar, hediye ve efekt sesleri çalmaya devam eder. Kumandadan da açıp kapatabilirsin.</small></div>
+ <div><label class="onay"><input type="checkbox" id="a-oto">Motor açılınca yayına kendiliğinden bağlan</label><small>Son bağlandığın kullanıcı adını kullanır.</small></div>
+ <div><h2>Oyun ayarları</h2><p>Müzik, yorum balonları, gizlenecek kelimeler ve izleyici çıkarma her oyunun kendi masasında. Oyunu açınca Kumanda’da görünür.</p></div>
+ <div><h2>Hakkında</h2><p>Beqo Play <span id="surum"></span>, localhost: bu sayfa motor çalıştıkça açılır. Motoru kapatmak için siyah pencereyi kapat. TikTok’un resmî ürünü değildir, TikTok ile bağlantısı yoktur.</p><p><a href="/lisanslar.txt" target="_blank" style="color:var(--t2)">Açık kaynak lisansları</a></p></div></div>
+</section></main>
+<script src="/beqo.js"></script><script src="/uygulama.js"></script></body></html>

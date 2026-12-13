@@ -153,3 +153,14 @@ INCLUDING ANY GENERAL, SPECIAL, INDIRECT, INCIDENTAL, OR CONSEQUENTIAL
 DAMAGES, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING
 FROM, OUT OF THE USE OR INABILITY TO USE THE FONT SOFTWARE OR FROM
 OTHER DEALINGS IN THE FONT SOFTWARE.
+
+======================================================================
+TikTok LIVE bağlantısı: TikTok-Live-Connector 2.5.0 (https://github.com/zerodytrash/TikTok-Live-Connector),
+zerodytrash ve katkıcılar, AGPL-3.0 (ek izinlerle).
+
+motor/dogrudan.go (oda bulma, Euler Stream imzası, WebSocket akışı) ve motor/webcast.go'daki protobuf çözümü bu
+kütüphanenin yolundan Go'ya aktarılmıştır. Kütüphanenin lisansındaki ek izinlerin 18. maddesi (Library Integration
+Permissions), kütüphanenin TikTok LIVE oyunları gibi işlerde AGPL-3.0'a girmeden kullanılmasına izin verir; motor bu
+izinle MIT lisanslıdır. 19. madde bu iznin kapalı kaynaklı ya da barındırılan SaaS hizmetlerinde (WebSocket aktarma,
+veri toplama API'si, yönetilen barındırma) geçmediğini söyler: motoru böyle bir hizmete çevirecek olan AGPL-3.0'a uymalıdır.
+Kütüphanenin lisans metninin tamamı: https://github.com/zerodytrash/TikTok-Live-Connector/blob/main/LICENSE
